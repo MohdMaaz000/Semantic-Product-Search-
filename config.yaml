@@ -1,0 +1,33 @@
+# Application configuration
+
+app:
+  index_name: "all_products"
+  model_name: "sentence-transformers/all-mpnet-base-v2"
+  data_dir: "data"
+  fallback_text_columns:
+    - "ProductName"
+    - "ProductBrand"
+    - "Gender"
+    - "Name"        # Flipkart: product name
+    - "Brand"       # Flipkart: brand
+  text_column: "Description"
+  id_column: null  # Set to null to auto-generate IDs if not present in dataset
+  include_columns:
+    - "ProductName"
+    - "ProductBrand"
+    - "Gender"
+    - "Price (INR)"
+    - "PrimaryColor"
+    - "NumImages"
+    - "Name"        # Flipkart: product name
+    - "Brand"       # Flipkart: brand
+
+elasticsearch:
+  host: "https://localhost:9200"
+  username: "elastic"
+  password: "G=cCQiAZ3cba9pfF3auU"   # Prefer setting via environment variable ES_PASSWORD
+  ca_cert_path: "C:/Users/Shaikh Maaz/Elastic Search/config/certs/http_ca.crt"
+
+# Environment variable overrides (recommended):
+#   ES_HOST, ES_USERNAME, ES_PASSWORD, ES_CA_CERT, ES_INDEX_NAME, MODEL_NAME, DATA_DIR
+
